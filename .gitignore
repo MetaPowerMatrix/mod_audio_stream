@@ -1,0 +1,8 @@
+cmake-build-debug/
+.idea/
+.vscode/
+build/
+_packages
+__pycache__/
+conf/
+freeswitch-master/

@@ -1,0 +1,1 @@
+-U carsim -h localhost -d car_accident_scene_db --clean --if-exists --schema=public -t users

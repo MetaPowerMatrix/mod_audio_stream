@@ -1,0 +1,3 @@
+# Python dependencies for FreeSWITCH Audio Monitor System
+websockets>=10.0
+configparser>=5.0

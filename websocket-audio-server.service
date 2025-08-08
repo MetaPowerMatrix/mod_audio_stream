@@ -1,0 +1,36 @@
+[Unit]
+Description=WebSocket Audio Processing Server
+Documentation=https://github.com/amigniter/mod_audio_stream
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=freeswitch
+Group=freeswitch
+WorkingDirectory=/opt/freeswitch-audio-monitor
+ExecStart=/usr/bin/python3 /opt/freeswitch-audio-monitor/websocket_audio_server.py -c /opt/freeswitch-audio-monitor/audio_server.conf
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=websocket-audio-server
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log /tmp /var/tmp
+
+# 资源限制
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# 环境变量
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/freeswitch-audio-monitor
+
+[Install]
+WantedBy=multi-user.target
